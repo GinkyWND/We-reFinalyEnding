@@ -1,0 +1,26 @@
+@model MewgenicsCatalog.ViewComponents.PaginationViewModel
+
+@if (Model.Info.TotalPages > 1)
+{
+    <nav>
+        <ul class="pagination justify-content-center">
+            <li class="page-item @(Model.Info.HasPrevious ? "" : "disabled")">
+                <a class="page-link" asp-controller="Cats" asp-action="Index"
+                   asp-route-page="@(Model.Info.PageNumber - 1)" asp-route-search="@Model.Search">Назад</a>
+            </li>
+
+            @for (var i = 1; i <= Model.Info.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.Info.PageNumber ? "active" : "")">
+                    <a class="page-link" asp-controller="Cats" asp-action="Index"
+                       asp-route-page="@i" asp-route-search="@Model.Search">@i</a>
+                </li>
+            }
+
+            <li class="page-item @(Model.Info.HasNext ? "" : "disabled")">
+                <a class="page-link" asp-controller="Cats" asp-action="Index"
+                   asp-route-page="@(Model.Info.PageNumber + 1)" asp-route-search="@Model.Search">Вперёд</a>
+            </li>
+        </ul>
+    </nav>
+}
