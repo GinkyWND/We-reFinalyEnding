@@ -1,0 +1,38 @@
+@model MewgenicsCatalog.Models.Cat
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+@if (TempData["Message"] is string message)
+{
+    <div class="alert alert-success">@message</div>
+}
+
+<h1>@Model.Name</h1>
+
+<div class="row">
+    <div class="col-md-5 mb-3">
+        @if (Model.ImageData is { Length: > 0 })
+        {
+            <img src="@Url.Action("Image", "Cats", new { id = Model.Id })" class="img-fluid rounded" alt="@Model.Name" />
+        }
+        else
+        {
+            <div class="bg-light text-center text-muted py-5">Нет фото</div>
+        }
+    </div>
+    <div class="col-md-7">
+        <p><b>Класс:</b> @Model.CatClass</p>
+        <p><b>Возраст:</b> @Model.Age</p>
+        <p><b>Мутации:</b> @(Model.Mutations ?? "нет")</p>
+        <p>@Model.Description</p>
+
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Редактировать</a>
+        <a asp-action="Index" class="btn btn-secondary">Назад к каталогу</a>
+
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-inline"
+              onsubmit="return confirm('Точно удалить котика?');">
+            <button type="submit" class="btn btn-danger">Удалить</button>
+        </form>
+    </div>
+</div>
