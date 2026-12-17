@@ -137,3 +137,20 @@ public class CatService : ICatService
 
         if (!AllowedContentTypes.Contains(photo.ContentType))
             return "Допустимы только файлы JPEG, PNG, GIF или WEBP";
+            
+        return null;
+    }
+
+    // Низкоуровневая работа с файлом: читаем IFormFile в byte[]
+    private static async Task ApplyPhotoAsync(Cat cat, IFormFile? photo)
+    {
+        if (photo is null || photo.Length == 0) return;
+
+        using var memoryStream = new MemoryStream();
+        await photo.CopyToAsync(memoryStream);
+
+        cat.ImageData = memoryStream.ToArray();
+        cat.ImageContentType = photo.ContentType;
+    }
+}
+
