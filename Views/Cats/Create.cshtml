@@ -1,0 +1,16 @@
+@model MewgenicsCatalog.Models.CatEditViewModel
+@{
+    ViewData["Title"] = "Новый котик";
+}
+
+<h1>Новый котик</h1>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <partial name="_CatForm" model="Model" />
+    <button type="submit" class="btn btn-success">Сохранить</button>
+    <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
