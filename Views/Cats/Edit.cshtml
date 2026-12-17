@@ -1,0 +1,16 @@
+@model MewgenicsCatalog.Models.CatEditViewModel
+@{
+    ViewData["Title"] = "Редактирование";
+}
+
+<h1>Редактирование: @Model.Name</h1>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+    <partial name="_CatForm" model="Model" />
+    <button type="submit" class="btn btn-warning">Сохранить</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Отмена</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
