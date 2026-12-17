@@ -1,0 +1,47 @@
+@model MewgenicsCatalog.Models.CatEditViewModel
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="Id" />
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="CatClass" class="form-label"></label>
+    <input asp-for="CatClass" class="form-control" />
+    <span asp-validation-for="CatClass" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Age" class="form-label"></label>
+    <input asp-for="Age" type="number" class="form-control" />
+    <span asp-validation-for="Age" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Mutations" class="form-label"></label>
+    <input asp-for="Mutations" class="form-control" />
+    <span asp-validation-for="Mutations" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Фото</label>
+    <input type="file" name="Photo" accept="image/*" class="form-control" />
+    <span class="text-danger" data-valmsg-for="Photo" data-valmsg-replace="true"></span>
+    @if (Model.HasPhoto && Model.Id > 0)
+    {
+        <div class="mt-2">
+            <img src="@Url.Action("Image", "Cats", new { id = Model.Id })" style="max-height:150px" class="rounded" />
+            <div class="form-text">Выберите новый файл, чтобы заменить фото</div>
+        </div>
+    }
+</div>
