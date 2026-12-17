@@ -1,0 +1,39 @@
+@model MewgenicsCatalog.Models.PagedResult<MewgenicsCatalog.Models.Cat>
+@{
+    ViewData["Title"] = "Каталог котиков";
+    var search = ViewData["Search"] as string;
+}
+
+<h1>Каталог котиков Mewgenics</h1>
+
+@if (TempData["Message"] is string message)
+{
+    <div class="alert alert-success">@message</div>
+}
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col">
+        <input type="text" name="search" value="@search" class="form-control"
+               placeholder="Поиск по части имени (без учёта регистра)" />
+    </div>
+    <div class="col-auto"><button type="submit" class="btn btn-primary">Найти</button></div>
+    <div class="col-auto"><a asp-action="Index" class="btn btn-outline-secondary">Сброс</a></div>
+</form>
+
+<a asp-action="Create" class="btn btn-success mb-3">Добавить котика</a>
+
+@if (!Model.Items.Any())
+{
+    <p>Ничего не найдено.</p>
+}
+
+<div class="row">
+    @foreach (var cat in Model.Items)
+    {
+        <div class="col-md-4 mb-4">
+            @await Component.InvokeAsync("CatCard", new { cat })
+        </div>
+    }
+</div>
+
+@await Component.InvokeAsync("Pagination", new { info = (MewgenicsCatalog.Models.PaginationInfo)Model, search })
