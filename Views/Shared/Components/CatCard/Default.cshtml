@@ -1,0 +1,25 @@
+@model MewgenicsCatalog.Models.Cat
+
+<div class="card h-100 shadow-sm">
+    @if (Model.ImageData is { Length: > 0 })
+    {
+        <img src="@Url.Action("Image", "Cats", new { id = Model.Id })"
+             class="card-img-top" alt="@Model.Name"
+             style="height:220px; object-fit:cover;" />
+    }
+    else
+    {
+        <div class="bg-light text-center text-muted py-5">Нет фото</div>
+    }
+    <div class="card-body">
+        <h5 class="card-title">@Model.Name</h5>
+        <p class="card-text mb-1">Класс: @Model.CatClass</p>
+        <p class="card-text mb-1">Возраст: @Model.Age</p>
+        @if (!string.IsNullOrWhiteSpace(Model.Mutations))
+        {
+            <p class="card-text mb-2"><small class="text-muted">Мутации: @Model.Mutations</small></p>
+        }
+        <a asp-controller="Cats" asp-action="Details" asp-route-id="@Model.Id"
+           class="btn btn-sm btn-outline-primary">Подробнее</a>
+    </div>
+</div>
